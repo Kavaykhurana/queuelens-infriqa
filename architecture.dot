@@ -1,0 +1,24 @@
+digraph QueueLens {
+  graph [rankdir=LR, bgcolor="#10222b", pad="0.34", nodesep="0.4", ranksep="0.85", fontname="DejaVu Sans",
+         fontcolor="#ecf8f3", labelloc=t, fontsize=25, label="QueueLens  |  Support ticket routing"];
+  node [shape=box, style="rounded,filled", fillcolor="#1d343e", color="#53717b", fontcolor="#ecf8f3", penwidth=1.4,
+        fontname="DejaVu Sans", fontsize=13, margin="0.17,0.12"];
+  edge [color="#a8bfc4", fontcolor="#d4e4e2", fontname="DejaVu Sans", fontsize=10, arrowsize=0.7];
+  browser [label="Browser\nSynthetic ticket"];
+  java [label="Java 21 API\nValidate request"];
+  local [label="Built-in model\nNaive Bayes", fillcolor="#183d39", color="#92f3c7"];
+  external [label="Optional HTTPS model\nPrivate token + call limit"];
+  rules [label="Deterministic rules\nManual review if unclear"];
+  review [label="Human review\nNo automatic assignment", fillcolor="#183d39", color="#92f3c7"];
+  metrics [label="Aggregate counters\nNo ticket text stored"];
+  browser -> java;
+  java -> local [label=" default"];
+  java -> external [label=" authorized only"];
+  java -> rules [label=" forced rules"];
+  local -> review [label=" confident"];
+  local -> rules [label=" low confidence"];
+  external -> rules [label=" failed or invalid"];
+  external -> review [label=" valid queue"];
+  rules -> review;
+  java -> metrics [style=dashed, label=" record mode + latency"];
+}
