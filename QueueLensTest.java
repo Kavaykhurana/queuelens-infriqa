@@ -10,6 +10,9 @@ public class QueueLensTest {
     for(int i=0;i<6;i++) assert QueueLens.permitModel(42);
     assert !QueueLens.permitModel(42);
     assert QueueLens.permitModel(43);
-    System.out.println("15 assertions passed");
+    assert QueueLens.classifyForApp("wireless network signal drops",null,false,false).mode().equals("LOCAL_MODEL");
+    assert QueueLens.classifyForApp("wireless network signal drops",null,false,true).mode().equals("RULES");
+    assert QueueLens.classifyForApp("hello",null,false,false).route()==QueueLens.Route.GENERAL;
+    System.out.println("18 assertions passed");
   }
 }

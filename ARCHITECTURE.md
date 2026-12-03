@@ -8,7 +8,9 @@ flowchart LR
     G -->|Yes| M[HTTPS model gateway]
     M -->|Allowed queue| H[Human review]
     M -->|Timeout, error, or invalid output| R[Deterministic routing]
-    G -->|No| R
+    G -->|No| L[Local Naive Bayes model]
+    L -->|Confident route| H
+    L -->|Low confidence| R
     R --> H
     J --> O[Aggregate metrics only]
 ```
